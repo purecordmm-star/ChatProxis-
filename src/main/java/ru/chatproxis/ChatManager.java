@@ -66,10 +66,11 @@ public final class ChatManager implements Listener {
   if(!sender.isOnline()||!target.isOnline())return;
   if(plugin.getMuteManager().isMuted(sender)){plugin.sendConfigured(sender,"messages.muted");return;}
   if(!plugin.getPlayerSettings().acceptsMessages(target)){sender.sendMessage(mini.deserialize("<red>Игрок отключил личные сообщения."));return;}
+  if(plugin.getIgnoreManager().isIgnoring(target,sender)){sender.sendMessage(mini.deserialize("<red>Игрок игнорирует ваши сообщения."));return;}
   if(text.isBlank()||text.length()>plugin.getMaxMessageLength()){plugin.sendConfigured(sender,"messages.too-long");return;}
   String fmt=plugin.getConfig().getString("messages.private-format","<light_purple>[ЛС] {from} -> {to}: {message}");
   Component component=mini.deserialize(fmt.replace("{from}",mini.escapeTags(sender.getName())).replace("{to}",mini.escapeTags(target.getName())).replace("{message}",mini.escapeTags(text)));
-  sender.sendMessage(component);target.sendMessage(component);
+  sender.sendMessage(component);target.sendMessage(component);plugin.getMessageHistory().add(sender,target,text);
   plugin.getReplyTargets().put(sender.getUniqueId(),target.getUniqueId());plugin.getReplyTargets().put(target.getUniqueId(),sender.getUniqueId());
  }
  public void cleanup(UUID id){lastMessage.remove(id);}
