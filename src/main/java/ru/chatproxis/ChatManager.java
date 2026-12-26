@@ -28,8 +28,8 @@ public final class ChatManager implements Listener {
   if(!sender.isOnline())return;if(plugin.isChatLocked()&&!sender.hasPermission("chatproxis.admin")){plugin.sendConfigured(sender,"messages.chat-locked");return;}int slow=plugin.getSlowmodeSeconds();long slowNow=System.currentTimeMillis(),slowLast=lastSlowMessage.getOrDefault(sender.getUniqueId(),0L);if(slow>0&&slowNow-slowLast<slow*1000L&&!sender.hasPermission("chatproxis.admin")){sender.sendMessage(mini.deserialize("<red>Подождите перед следующим сообщением."));return;}if(plugin.getMuteManager().isMuted(sender)){plugin.sendConfigured(sender,"messages.muted");return;}
   long now=System.nanoTime(),last=lastMessage.getOrDefault(sender.getUniqueId(),0L);
   if(now-last<plugin.getCooldownNanos()){plugin.sendConfigured(sender,"messages.cooldown");return;}
-  String text=raw.strip();if(text.isEmpty())return;if(text.startsWith("!")){forced=ChatMode.GLOBAL;text=text.substring(1).stripLeading();}
-  if(text.length()>plugin.getMaxMessageLength()){plugin.sendConfigured(sender,"messages.too-long");return;}lastMessage.put(sender.getUniqueId(),now);
+  String text=raw.strip();if(text.isEmpty())return;if(text.startsWith("!")){forced=ChatMode.GLOBAL;text=text.substring(1).stripLeading();}if(text.isEmpty())return;
+  if(text.length()>plugin.getMaxMessageLength()){plugin.sendConfigured(sender,"messages.too-long");return;}lastMessage.put(sender.getUniqueId(),now);if(slow>0)lastSlowMessage.put(sender.getUniqueId(),slowNow);
   ChatMode mode=forced==null?plugin.getPlayerData().getMode(sender):forced;
   Component body=highlightMentions(sender,text);
   String fmt=plugin.getConfig().getString(mode==ChatMode.GLOBAL?"messages.global-format":"messages.local-format","{player}: {message}");
