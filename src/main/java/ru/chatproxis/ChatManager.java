@@ -40,7 +40,7 @@ public final class ChatManager implements Listener {
   if(mode==ChatMode.LOCAL&&count==1)plugin.sendConfigured(sender,"messages.no-recipients");
  }
  private Component highlightMentions(Player sender,String text){
-  List<Player> candidates=new ArrayList<>(Bukkit.getOnlinePlayers());candidates.removeIf(p->p.equals(sender));
+  List<Player> candidates=new ArrayList<>(Bukkit.getOnlinePlayers());candidates.removeIf(p->p.equals(sender)||!sender.canSee(p));
   candidates.sort(Comparator.comparingInt((Player p)->p.getName().length()).reversed());
   if(candidates.isEmpty())return Component.text(text);
   StringBuilder names=new StringBuilder();for(Player p:candidates){if(names.length()>0)names.append('|');names.append(Pattern.quote(p.getName()));}
