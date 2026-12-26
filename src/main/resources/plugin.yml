@@ -39,7 +39,7 @@ commands:
     permission: chatproxis.unmute
   prefix:
     description: Управление префиксом игрока.
-    usage: /prefix <set|clear> <игрок> [префикс]
+    usage: /prefix <игрок> <префикс> | /prefix set <игрок> <префикс> | /prefix clear <игрок>
     permission: chatproxis.admin
   msgtoggle:
     description: Включить или отключить личные сообщения и уведомления об упоминаниях.
