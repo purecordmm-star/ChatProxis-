@@ -15,5 +15,6 @@ public final class NametagManager {
  }
  private void updatePing(){for(Player p:Bukkit.getOnlinePlayers())refresh(p);}
  private String pingText(Player p){int ping=p.getPing();if(ping<0)return "<gray>?";int good=plugin.getConfig().getInt("ping.good-max",80),mid=plugin.getConfig().getInt("ping.medium-max",150);return ping<=good?"<green>"+ping+"ms</green>":ping<=mid?"<yellow>"+ping+"ms</yellow>":"<red>"+ping+"ms</red>";}
- public void shutdown(){for(Player p:Bukkit.getOnlinePlayers())cleanup(p);}\n public void cleanup(Player p){Scoreboard b=Bukkit.getScoreboardManager().getMainScoreboard();String id="cpx_"+p.getUniqueId().toString().replace("-","").substring(0,12);Team t=b.getTeam(id);if(t!=null){t.removeEntry(p.getName());if(t.getEntries().isEmpty())t.unregister();}}
+ public void shutdown(){for(Player p:Bukkit.getOnlinePlayers())cleanup(p);}
+ public void cleanup(Player p){Scoreboard b=Bukkit.getScoreboardManager().getMainScoreboard();String id="cpx_"+p.getUniqueId().toString().replace("-","").substring(0,12);Team t=b.getTeam(id);if(t!=null){t.removeEntry(p.getName());if(t.getEntries().isEmpty())t.unregister();}}
 }
