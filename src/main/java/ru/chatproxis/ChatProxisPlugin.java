@@ -42,7 +42,7 @@ public final class ChatProxisPlugin extends JavaPlugin {
     if(sub.equals("nametag")){if(!(sender.isOp()))return noPermission(sender);boolean enabled=!getConfig().getBoolean("nametag.enabled",true);getConfig().set("nametag.enabled",enabled);saveConfig();nametagManager.refreshAll();sender.sendMessage(mini.deserialize(enabled?"<green>Prefix и Ping над головами включены.":"<yellow>Prefix и Ping скрыты. Обычные ники сохранены."));return true;}
     if(!(sender instanceof Player p)){sendConfigured(sender,"messages.player-only");return true;}
     ChatMode mode=ChatMode.parse(sub,null);if(mode==null){sender.sendMessage(mini.deserialize("<red>Использование: /chat <local|global|nametag|reload>"));return true;}
-    playerData.setMode(p,mode);sendConfigured(sender,mode==ChatMode.LOCAL?"messages.mode-local":"messages.mode-global");return true;
+    playerData.setMode(p,mode);if(args.length>1){chatManager.send(p,String.join(" ",Arrays.copyOfRange(args,1,args.length)),mode);}else sendConfigured(sender,mode==ChatMode.LOCAL?"messages.mode-local":"messages.mode-global");return true;
    }
    case "local","global"->{if(!(sender instanceof Player p)){sendConfigured(sender,"messages.player-only");return true;}if(args.length==0){usage(sender,"/"+name+" <сообщение>");return true;}chatManager.send(p,String.join(" ",args),name.equals("local")?ChatMode.LOCAL:ChatMode.GLOBAL);return true;}
    case "me"->{if(!(sender instanceof Player p)){sendConfigured(sender,"messages.player-only");return true;}if(!sender.hasPermission("chatproxis.me"))return noPermission(sender);if(args.length==0){usage(sender,"/me <действие>");return true;}Bukkit.broadcast(mini.deserialize("<light_purple>* "+mini.escapeTags(p.getName()+" "+String.join(" ",args))+"</light_purple>"));return true;}
