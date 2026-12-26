@@ -11,18 +11,18 @@ import java.util.*;
 
 public final class ChatProxisPlugin extends JavaPlugin {
  private final Map<UUID,UUID> replies=new HashMap<>();private final MiniMessage mini=MiniMessage.miniMessage();
- private PlayerDataManager playerData;private MuteManager muteManager;private PlayerSettingsManager playerSettings;private PrefixManager prefixManager;private NametagManager nametagManager;private ChatManager chatManager;
+ private PlayerDataManager playerData;private MuteManager muteManager;private PlayerSettingsManager playerSettings;private PrefixManager prefixManager;private NametagManager nametagManager;private ChatManager chatManager;private IgnoreManager ignoreManager;private MessageHistoryManager messageHistory;
  private ChatMode defaultMode;private long cooldownNanos;private double radiusSquared;private int maxMessageLength;
  @Override public void onEnable(){
   saveDefaultConfig();loadSettings();playerData=new PlayerDataManager(this);muteManager=new MuteManager(this);playerSettings=new PlayerSettingsManager(this);prefixManager=new PrefixManager(this);
-  nametagManager=new NametagManager(this);chatManager=new ChatManager(this);
+  nametagManager=new NametagManager(this);chatManager=new ChatManager(this);ignoreManager=new IgnoreManager(this);messageHistory=new MessageHistoryManager(this);
   Bukkit.getPluginManager().registerEvents(chatManager,this);Bukkit.getPluginManager().registerEvents(new JoinQuitListener(this),this);
-  for(String name:new String[]{"chat","local","global","me","msg","reply","mute","unmute","prefix","msgtoggle","mention"}){
+  for(String name:new String[]{"chat","local","global","me","msg","reply","mute","unmute","prefix","msgtoggle","mention","ignore","unignore","msghistory"}){
    PluginCommand c=getCommand(name);if(c==null)getLogger().severe("Missing command in plugin.yml: "+name);else c.setExecutor(this);
   }
   nametagManager.start();getLogger().info("ChatProxis 4.0.0 enabled.");
  }
- @Override public void onDisable(){if(playerData!=null)playerData.save();if(muteManager!=null)muteManager.save();if(playerSettings!=null)playerSettings.save();if(prefixManager!=null)prefixManager.save();}
+ @Override public void onDisable(){if(playerData!=null)playerData.save();if(muteManager!=null)muteManager.save();if(playerSettings!=null)playerSettings.save();if(prefixManager!=null)prefixManager.save();if(ignoreManager!=null)ignoreManager.save();if(messageHistory!=null)messageHistory.save();}
  private void loadSettings(){
   reloadConfig();cooldownNanos=Math.max(1L,getConfig().getLong("chat-cooldown-millis",700L))*1_000_000L;
   double radius=Math.max(0.0,getConfig().getDouble("local-radius",30.0));radiusSquared=radius*radius;
@@ -51,6 +51,9 @@ public final class ChatProxisPlugin extends JavaPlugin {
    case "prefix"->{if(!sender.hasPermission("chatproxis.admin"))return noPermission(sender);if(args.length<2){usage(sender,"/prefix <set|clear> <игрок> [префикс]");return true;}Player target=Bukkit.getPlayerExact(args[1]);if(target==null){sendConfigured(sender,"messages.unknown-player");return true;}if(args[0].equalsIgnoreCase("clear")){prefixManager.set(target,"");sender.sendMessage(mini.deserialize("<green>Prefix игрока "+mini.escapeTags(target.getName())+" очищен."));return true;}if(!args[0].equalsIgnoreCase("set")||args.length<3){usage(sender,"/prefix set <игрок> <префикс>");return true;}String prefix=String.join(" ",Arrays.copyOfRange(args,2,args.length));if(prefix.length()>64){sender.sendMessage(mini.deserialize("<red>Prefix не может быть длиннее 64 символов."));return true;}prefixManager.set(target,prefix);sender.sendMessage(mini.deserialize("<green>Prefix игрока "+mini.escapeTags(target.getName())+" обновлён."));return true;}
    case "msgtoggle"->{if(!(sender instanceof Player p)){sendConfigured(sender,"messages.player-only");return true;}boolean on=playerSettings.toggleMessages(p);sender.sendMessage(mini.deserialize(on?"<green>Личные сообщения и уведомления снова включены.":"<yellow>Личные сообщения и уведомления об упоминаниях отключены."));return true;}
    case "mention"->{if(!(sender instanceof Player p)){sendConfigured(sender,"messages.player-only");return true;}boolean on=playerSettings.toggleMentions(p);sender.sendMessage(mini.deserialize(on?"<green>Уведомления об упоминаниях включены.":"<yellow>Уведомления об упоминаниях отключены."));return true;}
+   case "ignore"->{if(!(sender instanceof Player p)){sendConfigured(sender,"messages.player-only");return true;}if(args.length!=1){usage(sender,"/ignore <игрок|list>");return true;}if(args[0].equalsIgnoreCase("list")){Set<UUID> ids=ignoreManager.list(p);if(ids.isEmpty())sender.sendMessage(mini.deserialize("<gray>Список игнорирования пуст."));else sender.sendMessage(mini.deserialize("<yellow>Игнорируются: "+mini.escapeTags(String.join(", ",ids.stream().map(id->{String n=Bukkit.getOfflinePlayer(id).getName();return n==null?id.toString():n;}).toList()))));return true;}Player target=Bukkit.getPlayerExact(args[0]);if(target==null){sendConfigured(sender,"messages.unknown-player");return true;}if(target.equals(p)){sender.sendMessage(mini.deserialize("<red>Нельзя игнорировать самого себя."));return true;}boolean added=ignoreManager.toggle(p,target);sender.sendMessage(mini.deserialize(added?"<yellow>Вы игнорируете "+mini.escapeTags(target.getName())+".":"<green>Игнорирование "+mini.escapeTags(target.getName())+" отключено."));return true;}
+   case "unignore"->{if(!(sender instanceof Player p)){sendConfigured(sender,"messages.player-only");return true;}if(args.length!=1){usage(sender,"/unignore <игрок>");return true;}Player target=Bukkit.getPlayerExact(args[0]);if(target==null){sendConfigured(sender,"messages.unknown-player");return true;}if(!ignoreManager.isIgnoring(p,target)){sender.sendMessage(mini.deserialize("<red>Этот игрок не находится в списке игнорирования."));return true;}ignoreManager.toggle(p,target);sender.sendMessage(mini.deserialize("<green>Игнорирование "+mini.escapeTags(target.getName())+" отключено."));return true;}
+   case "msghistory"->{if(!(sender instanceof Player p)){sendConfigured(sender,"messages.player-only");return true;}int amount=10;if(args.length>0)try{amount=Integer.parseInt(args[0]);}catch(NumberFormatException ex){sender.sendMessage(mini.deserialize("<red>Укажите число от 1 до 50."));return true;}if(amount<1||amount>50){sender.sendMessage(mini.deserialize("<red>Укажите число от 1 до 50."));return true;}List<String> lines=messageHistory.get(p,amount);sender.sendMessage(mini.deserialize("<gold>Последние личные сообщения:</gold>"));if(lines.isEmpty())sender.sendMessage(mini.deserialize("<gray>История пуста."));else for(String line:lines)sender.sendMessage(mini.deserialize("<gray>"+mini.escapeTags(messageHistory.format(line))+"</gray>"));return true;}
    default->{return false;}
   }
  }
@@ -58,7 +61,7 @@ public final class ChatProxisPlugin extends JavaPlugin {
  private void usage(CommandSender s,String value){s.sendMessage(mini.deserialize("<red>Использование: "+mini.escapeTags(value)));}
  public void sendConfigured(CommandSender s,String path){s.sendMessage(mini.deserialize(getConfig().getString(path,"<red>Неизвестное сообщение: "+path)));}
  public PlayerDataManager getPlayerData(){return playerData;}public MuteManager getMuteManager(){return muteManager;}public PlayerSettingsManager getPlayerSettings(){return playerSettings;}
- public PrefixManager getPrefixManager(){return prefixManager;}public NametagManager getNametagManager(){return nametagManager;}public Map<UUID,UUID> getReplyTargets(){return replies;}
+ public PrefixManager getPrefixManager(){return prefixManager;}public NametagManager getNametagManager(){return nametagManager;}public IgnoreManager getIgnoreManager(){return ignoreManager;}public MessageHistoryManager getMessageHistory(){return messageHistory;}public Map<UUID,UUID> getReplyTargets(){return replies;}
  public ChatMode getDefaultMode(){return defaultMode;}public long getCooldownNanos(){return cooldownNanos;}public double getRadiusSquared(){return radiusSquared;}public int getMaxMessageLength(){return maxMessageLength;}
  public boolean isNametagEnabled(){return getConfig().getBoolean("nametag.enabled",true);}
 }
