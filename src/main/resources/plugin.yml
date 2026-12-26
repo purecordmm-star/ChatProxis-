@@ -3,40 +3,50 @@ version: '4.0.0'
 main: ru.chatproxis.ChatProxisPlugin
 api-version: '1.21'
 author: ChatProxis
-description: Локальный, глобальный и личный чат с системой модерации.
+description: Модульный чат и система модерации.
 commands:
   chat:
-    description: Выбрать режим чата или отправить сообщение.
-    usage: /chat [local|global|reload]
+    description: Режим чата и настройки.
+    usage: /chat [local|global|nametag|reload]
     aliases: [чат]
   local:
-    description: Отправить сообщение в локальный чат.
+    description: Локальный чат.
     usage: /local <сообщение>
     aliases: [l]
   global:
-    description: Отправить сообщение в глобальный чат.
+    description: Глобальный чат.
     usage: /global <сообщение>
     aliases: [g]
   me:
-    description: Отправить ролевое действие.
+    description: Ролевое действие.
     usage: /me <действие>
     permission: chatproxis.me
   msg:
-    description: Отправить личное сообщение.
+    description: Личное сообщение.
     usage: /msg <игрок> <сообщение>
     aliases: [tell, w]
   reply:
-    description: Ответить на последнее личное сообщение.
+    description: Ответ на личное сообщение.
     usage: /reply <сообщение>
     aliases: [r]
   mute:
-    description: Выдать мут игроку.
+    description: Выдать мут.
     usage: /mute <игрок> <1m|1h|1d|forever> <причина>
     permission: chatproxis.mute
   unmute:
-    description: Снять мут с игрока.
+    description: Снять мут.
     usage: /unmute <игрок>
     permission: chatproxis.unmute
+  prefix:
+    description: Управление префиксом игрока.
+    usage: /prefix <set|clear> <игрок> [префикс]
+    permission: chatproxis.admin
+  msgtoggle:
+    description: Включить или отключить личные сообщения и уведомления об упоминаниях.
+    usage: /msgtoggle
+  mention:
+    description: Включить или отключить уведомления об упоминаниях.
+    usage: /mention
 permissions:
   chatproxis.me:
     default: op
