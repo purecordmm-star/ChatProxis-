@@ -56,6 +56,22 @@ commands:
   msghistory:
     description: Показать историю личных сообщений.
     usage: /msghistory [количество]
+  clearchat:
+    description: Очистить чат.
+    usage: /clearchat
+    permission: chatproxis.admin
+  mutelist:
+    description: Список активных мутов.
+    usage: /mutelist
+    permission: chatproxis.mute
+  checkmute:
+    description: Проверить мут игрока.
+    usage: /checkmute <игрок>
+    permission: chatproxis.mute
+  punishhistory:
+    description: История наказаний игрока.
+    usage: /punishhistory <ник>
+    permission: chatproxis.mute
 permissions:
   chatproxis.me:
     default: op
