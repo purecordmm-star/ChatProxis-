@@ -1,0 +1,27 @@
+name: Build ChatProxisAddon
+on:
+  push:
+    branches: [main, chatproxis-addon]
+    paths:
+      - 'ChatProxisAddon/**'
+      - '.github/workflows/chatproxis-addon.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ChatProxisAddon
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build
+        run: mvn -B clean package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChatProxisAddon-1.0.0
+          path: ChatProxisAddon/target/ChatProxisAddon-1.0.0.jar
