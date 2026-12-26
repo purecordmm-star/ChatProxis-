@@ -17,7 +17,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class ChatManager implements Listener {
- private final ChatProxisPlugin plugin;private final Map<UUID,Long> lastMessage=new ConcurrentHashMap<>();private final MiniMessage mini=MiniMessage.miniMessage();
+ private final ChatProxisPlugin plugin;private final Map<UUID,Long> lastMessage=new ConcurrentHashMap<>();private final Map<UUID,Long> lastSlowMessage=new ConcurrentHashMap<>();private final MiniMessage mini=MiniMessage.miniMessage();
  public ChatManager(ChatProxisPlugin p){plugin=p;}
  @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void onChat(AsyncChatEvent e){
   e.setCancelled(true);Player sender=e.getPlayer();String text=PlainTextComponentSerializer.plainText().serialize(e.message());
@@ -25,7 +25,7 @@ public final class ChatManager implements Listener {
  }
  public void send(Player sender,String text,ChatMode mode){dispatch(sender,text,mode);}
  private void dispatch(Player sender,String raw,ChatMode forced){
-  if(!sender.isOnline())return;if(plugin.getMuteManager().isMuted(sender)){plugin.sendConfigured(sender,"messages.muted");return;}
+  if(!sender.isOnline())return;if(plugin.isChatLocked()&&!sender.hasPermission("chatproxis.admin")){plugin.sendConfigured(sender,"messages.chat-locked");return;}int slow=plugin.getSlowmodeSeconds();long slowNow=System.currentTimeMillis(),slowLast=lastSlowMessage.getOrDefault(sender.getUniqueId(),0L);if(slow>0&&slowNow-slowLast<slow*1000L&&!sender.hasPermission("chatproxis.admin")){sender.sendMessage(mini.deserialize("<red>Подождите перед следующим сообщением."));return;}if(plugin.getMuteManager().isMuted(sender)){plugin.sendConfigured(sender,"messages.muted");return;}
   long now=System.nanoTime(),last=lastMessage.getOrDefault(sender.getUniqueId(),0L);
   if(now-last<plugin.getCooldownNanos()){plugin.sendConfigured(sender,"messages.cooldown");return;}
   String text=raw.strip();if(text.isEmpty())return;if(text.startsWith("!")){forced=ChatMode.GLOBAL;text=text.substring(1).stripLeading();}
@@ -45,7 +45,7 @@ public final class ChatManager implements Listener {
   if(candidates.isEmpty())return Component.text(text);
   StringBuilder names=new StringBuilder();for(Player p:candidates){if(names.length()>0)names.append('|');names.append(Pattern.quote(p.getName()));}
   Pattern pattern=Pattern.compile("(?<![A-Za-z0-9_])@?("+names+")(?![A-Za-z0-9_])",Pattern.CASE_INSENSITIVE);
-  Matcher matcher=pattern.matcher(text);Component result=Component.empty();int cursor=0;
+  Matcher matcher=pattern.matcher(text);Component result=Component.empty();int cursor=0;Set<UUID> notified=new HashSet<>();
   while(matcher.find()){
    if(matcher.start()>cursor)result=result.append(Component.text(text.substring(cursor,matcher.start())));
    String found=matcher.group(1);Player target=null;
@@ -73,5 +73,5 @@ public final class ChatManager implements Listener {
   sender.sendMessage(component);target.sendMessage(component);plugin.getMessageHistory().add(sender,target,text);
   plugin.getReplyTargets().put(sender.getUniqueId(),target.getUniqueId());plugin.getReplyTargets().put(target.getUniqueId(),sender.getUniqueId());
  }
- public void cleanup(UUID id){lastMessage.remove(id);}
+ public void cleanup(UUID id){lastMessage.remove(id);lastSlowMessage.remove(id);}
 }
