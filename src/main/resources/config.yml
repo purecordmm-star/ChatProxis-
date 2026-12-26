@@ -1,0 +1,18 @@
+default-chat-mode: local
+local-radius: 30.0
+chat-cooldown-millis: 700
+max-message-length: 256
+messages:
+  local-format: "<aqua>[L]</aqua> <gray>{player}:</gray> <white>{message}"
+  global-format: "<gold>[G]</gold> <gray>{player}:</gray> <white>{message}"
+  private-format: "<light_purple>[ЛС] {from} -> {to}: {message}"
+  muted: "<red>Вы не можете писать в чат: у вас активен мут."
+  cooldown: "<red>Не отправляйте сообщения так часто."
+  too-long: "<red>Сообщение слишком длинное."
+  no-recipients: "<red>В радиусе локального чата никого нет."
+  mode-local: "<green>Режим чата установлен: локальный."
+  mode-global: "<green>Режим чата установлен: глобальный."
+  unknown-player: "<red>Игрок не найден или не в сети."
+  player-only: "<red>Эта команда доступна только игроку."
+  no-permission: "<red>Недостаточно прав."
+  reload: "<green>Конфигурация ChatProxis перезагружена."

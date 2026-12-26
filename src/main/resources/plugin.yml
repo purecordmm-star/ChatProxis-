@@ -1,0 +1,48 @@
+name: ChatProxis
+version: '4.0.0'
+main: ru.chatproxis.ChatProxisPlugin
+api-version: '1.21'
+author: ChatProxis
+description: Локальный, глобальный и личный чат с системой модерации.
+commands:
+  chat:
+    description: Выбрать режим чата или отправить сообщение.
+    usage: /chat [local|global|reload]
+    aliases: [чат]
+  local:
+    description: Отправить сообщение в локальный чат.
+    usage: /local <сообщение>
+    aliases: [l]
+  global:
+    description: Отправить сообщение в глобальный чат.
+    usage: /global <сообщение>
+    aliases: [g]
+  me:
+    description: Отправить ролевое действие.
+    usage: /me <действие>
+    permission: chatproxis.me
+  msg:
+    description: Отправить личное сообщение.
+    usage: /msg <игрок> <сообщение>
+    aliases: [tell, w]
+  reply:
+    description: Ответить на последнее личное сообщение.
+    usage: /reply <сообщение>
+    aliases: [r]
+  mute:
+    description: Выдать мут игроку.
+    usage: /mute <игрок> <1m|1h|1d|forever> <причина>
+    permission: chatproxis.mute
+  unmute:
+    description: Снять мут с игрока.
+    usage: /unmute <игрок>
+    permission: chatproxis.unmute
+permissions:
+  chatproxis.me:
+    default: op
+  chatproxis.mute:
+    default: op
+  chatproxis.unmute:
+    default: op
+  chatproxis.admin:
+    default: op
