@@ -35,7 +35,7 @@ public final class ChatManager implements Listener {
   String fmt=plugin.getConfig().getString(mode==ChatMode.GLOBAL?"messages.global-format":"messages.local-format","{player}: {message}");
   Component output=mini.deserialize(fmt.replace("{player}",mini.escapeTags(sender.getName())).replace("{message}","<reset>"+mini.serialize(body)));
   int count=0;for(Player viewer:Bukkit.getOnlinePlayers()){
-   if(!viewer.equals(sender)&&plugin.getIgnoreManager().isIgnoring(viewer,sender))continue;if(mode==ChatMode.GLOBAL||(viewer.getWorld().equals(sender.getWorld())&&viewer.getLocation().distanceSquared(sender.getLocation())<=plugin.getRadiusSquared())){viewer.sendMessage(output);count++;}
+   if(!viewer.equals(sender)&&(!viewer.canSee(sender)||plugin.getIgnoreManager().isIgnoring(viewer,sender)))continue;if(mode==ChatMode.GLOBAL||(viewer.getWorld().equals(sender.getWorld())&&viewer.getLocation().distanceSquared(sender.getLocation())<=plugin.getRadiusSquared())){viewer.sendMessage(output);count++;}
   }
   if(mode==ChatMode.LOCAL&&count==1)plugin.sendConfigured(sender,"messages.no-recipients");
  }
