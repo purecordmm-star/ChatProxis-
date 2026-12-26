@@ -1,0 +1,32 @@
+nametag:
+  enabled: true
+  update-ticks: 40
+  good-ping-max: 80
+  medium-ping-max: 150
+  format-prefix: "<gray>[</gray>{prefix}<gray>]</gray> <dark_gray>|</dark_gray> "
+  format-suffix: " <dark_gray>|</dark_gray> {ping}"
+messages:
+  prefix-set: "<green>Префикс игрока {player} обновлён."
+  prefix-clear: "<green>Префикс игрока {player} очищен."
+  mention-on: "<green>Уведомления об упоминаниях включены."
+  mention-off: "<yellow>Уведомления об упоминаниях отключены."
+  msgtoggle-on: "<green>Личные сообщения и упоминания включены."
+  msgtoggle-off: "<yellow>Входящие личные сообщения и упоминания отключены."
+  mention-notification: "<yellow>Вас упомянул <white>{player}<yellow>."
+  ignored: "<yellow>Вы добавили {player} в игнор."
+  unignored: "<green>Вы убрали {player} из игнора."
+  ignored-list-empty: "<gray>Список игнорирования пуст."
+  pm-disabled: "<red>Игрок отключил входящие личные сообщения."
+  pm-ignored: "<red>Игрок игнорирует ваши сообщения."
+  no-permission: "<red>Недостаточно прав."
+  player-only: "<red>Команда доступна только игроку."
+  unknown-player: "<red>Игрок не найден или не в сети."
+  usage: "<red>Использование: {usage}"
+  nametag-on: "<green>Prefix и Ping включены."
+  nametag-off: "<yellow>Prefix и Ping отключены."
+  reloaded: "<green>ChatProxisAddon перезагружен."
+join-message: "<green>{player} зашёл на сервер."
+first-join-message: "<gold>{player} впервые зашёл на сервер!"
+quit-message: "<yellow>{player} вышел с сервера."
+storage:
+  save-interval-seconds: 60
