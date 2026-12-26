@@ -123,7 +123,7 @@ public final class ChatProxisAddon extends JavaPlugin implements Listener {
   String cmd=c.getName().toLowerCase(Locale.ROOT);
   if(cmd.equals("cpa")){
    if(!s.hasPermission("chatproxisaddon.admin")){s.sendMessage(MM.deserialize(getConfig().getString("messages.no-permission")));return true;}
-   if(a.length==1&&a[0].equalsIgnoreCase("reload")){reloadConfig();loadData();refreshAll();send((Player)null,"");return true;}
+   if(a.length==1&&a[0].equalsIgnoreCase("reload")){reloadConfig();loadData();refreshAll();s.sendMessage(MM.deserialize(getConfig().getString("messages.reloaded")));return true;}
    if(a.length==1&&a[0].equalsIgnoreCase("nametag")){boolean on=!getConfig().getBoolean("nametag.enabled",true);getConfig().set("nametag.enabled",on);saveConfig();refreshAll();s.sendMessage(MM.deserialize(getConfig().getString(on?"messages.nametag-on":"messages.nametag-off")));return true;}
    s.sendMessage(MM.deserialize("<gray>/cpa reload</gray> — reload; <gray>/cpa nametag</gray> — toggle nametags"));return true;
   }
