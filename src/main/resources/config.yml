@@ -10,8 +10,8 @@ ping:
   good-max: 80
   medium-max: 150
 messages:
-  local-format: "<aqua>[L]</aqua> <gray>{player}:</gray> <white>{message}"
-  global-format: "<gold>[G]</gold> <gray>{player}:</gray> <white>{message}"
+  local-format: "<aqua>[L]</aqua> {prefix}<gray>{player}:</gray> <white>{message}"
+  global-format: "<gold>[G]</gold> {prefix}<gray>{player}:</gray> <white>{message}"
   private-format: "<light_purple>[ЛС] {from} -> {to}: {message}"
   join-message: "<green>{player} зашёл на сервер."
   first-join-message: "<gold>{player} впервые зашёл на сервер!"
