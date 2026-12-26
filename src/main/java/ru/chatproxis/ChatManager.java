@@ -32,7 +32,10 @@ public final class ChatManager implements Listener {
   if(text.length()>plugin.getMaxMessageLength()){plugin.sendConfigured(sender,"messages.too-long");return;}lastMessage.put(sender.getUniqueId(),now);if(slow>0)lastSlowMessage.put(sender.getUniqueId(),slowNow);if(slow>0)lastSlowMessage.put(sender.getUniqueId(),slowNow);
   ChatMode mode=forced==null?plugin.getPlayerData().getMode(sender):forced;
   Component body=highlightMentions(sender,text);
-  String fmt=plugin.getConfig().getString(mode==ChatMode.GLOBAL?"messages.global-format":"messages.local-format","{player}: {message}");
+  String fmt=plugin.getConfig().getString(mode==ChatMode.GLOBAL?"messages.global-format":"messages.local-format","{prefix}{player}: {message}");
+  String rawPrefix=plugin.getPrefixManager().get(sender);
+  String prefixPart=rawPrefix==null||rawPrefix.isBlank()?"":rawPrefix+" ";
+  fmt=fmt.replace("{prefix}",prefixPart);
   Component output=mini.deserialize(fmt.replace("{player}",mini.escapeTags(sender.getName())).replace("{message}","<reset>"+mini.serialize(body)));
   int count=0;for(Player viewer:Bukkit.getOnlinePlayers()){
    if(!viewer.equals(sender)&&plugin.getIgnoreManager().isIgnoring(viewer,sender))continue;if(mode==ChatMode.GLOBAL||(viewer.getWorld().equals(sender.getWorld())&&viewer.getLocation().distanceSquared(sender.getLocation())<=plugin.getRadiusSquared())){viewer.sendMessage(output);count++;}
