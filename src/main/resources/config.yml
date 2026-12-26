@@ -1,6 +1,8 @@
 default-chat-mode: local
 local-radius: 30.0
 chat-cooldown-millis: 700
+chat-locked: false
+slowmode-seconds: 0
 max-message-length: 256
 nametag:
   enabled: true
@@ -23,4 +25,5 @@ messages:
   unknown-player: "<red>Игрок не найден или не в сети."
   player-only: "<red>Эта команда доступна только игроку."
   no-permission: "<red>Недостаточно прав."
+  chat-locked: "<red>Чат временно закрыт администрацией."
   reload: "<green>Конфигурация ChatProxis перезагружена."
