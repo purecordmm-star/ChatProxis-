@@ -47,6 +47,15 @@ commands:
   mention:
     description: Включить или отключить уведомления об упоминаниях.
     usage: /mention
+  ignore:
+    description: Игнорировать игрока или посмотреть список.
+    usage: /ignore <игрок|list>
+  unignore:
+    description: Перестать игнорировать игрока.
+    usage: /unignore <игрок>
+  msghistory:
+    description: Показать историю личных сообщений.
+    usage: /msghistory [количество]
 permissions:
   chatproxis.me:
     default: op
