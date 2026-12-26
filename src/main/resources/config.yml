@@ -2,13 +2,21 @@ default-chat-mode: local
 local-radius: 30.0
 chat-cooldown-millis: 700
 max-message-length: 256
+nametag:
+  enabled: true
+ping:
+  good-max: 80
+  medium-max: 150
 messages:
   local-format: "<aqua>[L]</aqua> <gray>{player}:</gray> <white>{message}"
   global-format: "<gold>[G]</gold> <gray>{player}:</gray> <white>{message}"
   private-format: "<light_purple>[ЛС] {from} -> {to}: {message}"
+  join-message: "<green>{player} зашёл на сервер."
+  first-join-message: "<gold>{player} впервые зашёл на сервер!"
+  quit-message: "<yellow>{player} вышел с сервера."
   muted: "<red>Вы не можете писать в чат: у вас активен мут."
   cooldown: "<red>Не отправляйте сообщения так часто."
-  too-long: "<red>Сообщение слишком длинное."
+  too-long: "<red>Сообщение слишком длинное или пустое."
   no-recipients: "<red>В радиусе локального чата никого нет."
   mode-local: "<green>Режим чата установлен: локальный."
   mode-global: "<green>Режим чата установлен: глобальный."
