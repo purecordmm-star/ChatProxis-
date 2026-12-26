@@ -1,0 +1,29 @@
+name: ChatProxisAddon
+version: '1.0.0'
+main: ru.chatproxis.addon.ChatProxisAddon
+api-version: '1.21'
+author: ChatProxis
+softdepend: [ChatProxis3.0]
+description: Addon for ChatProxis 3.0
+commands:
+  cpa:
+    description: ChatProxisAddon settings
+    usage: /cpa <reload|nametag>
+    permission: chatproxisaddon.admin
+  prefix:
+    description: Manage MiniMessage player prefixes
+    usage: /prefix <set|clear> <player> [prefix]
+    permission: chatproxisaddon.prefix
+  mention:
+    description: Toggle mention notifications
+  msgtoggle:
+    description: Toggle incoming private messages and mention notifications
+  ignore:
+    description: Ignore a player or list ignored players
+  unignore:
+    description: Stop ignoring a player
+permissions:
+  chatproxisaddon.admin:
+    default: op
+  chatproxisaddon.prefix:
+    default: op
