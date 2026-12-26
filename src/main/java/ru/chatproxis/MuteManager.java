@@ -74,6 +74,20 @@ public final class MuteManager {
         if (mutes.remove(player.getUniqueId()) == null) return false;
         save(); return true;
     }
+    public String describe(Player player) {
+        Mute mute = mutes.get(player.getUniqueId());
+        if (mute == null || mute.expired()) return null;
+        String time = mute.expiresAt() == -1 ? "навсегда" : java.time.Instant.ofEpochMilli(mute.expiresAt()).toString();
+        return "Срок: " + time + "; причина: " + mute.reason() + "; выдал: " + mute.staff();
+    }
+    public java.util.List<String> list() {
+        java.util.List<String> result = new java.util.ArrayList<>();
+        for (var entry : mutes.entrySet()) {
+            Mute mute = entry.getValue();
+            if (!mute.expired()) result.add(mute.name() + " — " + (mute.expiresAt() == -1 ? "навсегда" : java.time.Instant.ofEpochMilli(mute.expiresAt()).toString()));
+        }
+        return java.util.List.copyOf(result);
+    }
     public void save() {
         YamlConfiguration yaml = new YamlConfiguration();
         for (var entry : mutes.entrySet()) {
