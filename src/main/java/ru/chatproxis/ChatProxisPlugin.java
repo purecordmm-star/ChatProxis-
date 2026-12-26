@@ -22,7 +22,7 @@ public final class ChatProxisPlugin extends JavaPlugin {
   }
   nametagManager.start();getLogger().info("ChatProxis 4.0.0 enabled.");
  }
- @Override public void onDisable(){if(playerData!=null)playerData.save();if(muteManager!=null)muteManager.save();if(playerSettings!=null)playerSettings.save();if(prefixManager!=null)prefixManager.save();if(ignoreManager!=null)ignoreManager.save();if(messageHistory!=null)messageHistory.save();if(punishmentHistory!=null)punishmentHistory.save();}
+ @Override public void onDisable(){if(nametagManager!=null)nametagManager.shutdown();if(playerData!=null)playerData.save();if(muteManager!=null)muteManager.save();if(playerSettings!=null)playerSettings.save();if(prefixManager!=null)prefixManager.save();if(ignoreManager!=null)ignoreManager.save();if(messageHistory!=null)messageHistory.save();if(punishmentHistory!=null)punishmentHistory.save();}
  private void loadSettings(){
   reloadConfig();cooldownNanos=Math.max(1L,getConfig().getLong("chat-cooldown-millis",700L))*1_000_000L;
   double radius=Math.max(0.0,getConfig().getDouble("local-radius",30.0));radiusSquared=radius*radius;
