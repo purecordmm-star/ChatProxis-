@@ -129,7 +129,6 @@ public final class ChatProxisPlugin extends JavaPlugin implements Listener {
             }
             default -> { return false; }
         }
-        return true;
     }
     @EventHandler public void onQuit(PlayerQuitEvent event) {
         UUID id = event.getPlayer().getUniqueId();
