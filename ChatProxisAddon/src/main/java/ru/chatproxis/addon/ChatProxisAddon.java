@@ -24,7 +24,7 @@ import java.util.*;
 import java.util.regex.*;
 import java.util.stream.Collectors;
 
-public final class ChatProxisAddon extends JavaPlugin implements Listener {
+public final class ChatProxisAddon extends JavaPlugin implements Listener, org.bukkit.command.CommandExecutor {
  private static final MiniMessage MM=MiniMessage.miniMessage();
  private static final PlainTextComponentSerializer PLAIN=PlainTextComponentSerializer.plainText();
  private final Map<UUID,String> prefixes=new HashMap<>();
@@ -36,6 +36,7 @@ public final class ChatProxisAddon extends JavaPlugin implements Listener {
   if(Bukkit.getPluginManager().getPlugin("ChatProxis3.0")==null){getLogger().severe("ChatProxis3.0 not found; disabling addon.");Bukkit.getPluginManager().disablePlugin(this);return;}
   saveDefaultConfig();file=new File(getDataFolder(),"players.yml");loadData();board=Bukkit.getScoreboardManager().getMainScoreboard();
   Bukkit.getPluginManager().registerEvents(this,this);
+  for(String command : List.of("cpa","prefix","mention","msgtoggle","ignore","unignore")){ if(getCommand(command)!=null)getCommand(command).setExecutor(this); }
   int period=Math.max(20,getConfig().getInt("nametag.update-ticks",40));
   refreshTask=Bukkit.getScheduler().scheduleSyncRepeatingTask(this,this::refreshAll,1L,period);
   int savePeriod=Math.max(10,getConfig().getInt("storage.save-interval-seconds",60))*20;
